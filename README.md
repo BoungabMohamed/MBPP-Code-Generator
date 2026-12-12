@@ -79,8 +79,8 @@ Python · FastAPI + Uvicorn · PyTorch + 🤗 Transformers (inference) · pydant
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/<this-repo>.git
-cd <this-repo>
+git clone https://github.com/BoungabMohamed/MBPP-Code-Generator
+cd MBPP-Code-Generator
 
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
