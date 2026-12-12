@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBPP Code Generator · GRPO-tuned Qwen2.5-Coder</title>
+  <meta name="description" content="Describe a Python function and a Qwen2.5-Coder model fine-tuned with reinforcement learning (GRPO) writes it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">{ }</span>
+      <div>
+        <h1>MBPP Code Generator</h1>
+        <p>Describe a Python function. A Qwen2.5-Coder model fine-tuned with reinforcement learning (GRPO) writes it.</p>
+      </div>
+    </div>
+    <div id="model-status" class="status" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span><span id="model-status-text">Checking model…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title"><span class="step">1</span> Describe the function</h2>
+      <form id="generate-form" novalidate>
+        <label for="description">Task description</label>
+        <textarea id="description" rows="4" placeholder="e.g. Write a function to find the largest number in a list." aria-describedby="description-meta"></textarea>
+        <div class="field-meta" id="description-meta">
+          <span id="description-error" class="field-error" role="alert"></span>
+          <span id="description-count" class="muted">0 / 1000</span>
+        </div>
+
+        <label for="tests">Example test(s) <span class="optional">optional</span></label>
+        <textarea id="tests" class="mono" rows="3" spellcheck="false" placeholder="assert largest_number([3, 9, 2]) == 9" aria-describedby="tests-hint"></textarea>
+        <p id="tests-hint" class="hint">One <code>assert</code> per line. The model was trained with one example test in its prompt (it reveals the function name), so including one gives the best results.</p>
+        <p id="tests-error" class="field-error" role="alert"></p>
+
+        <label class="check" id="run-tests-label">
+          <input type="checkbox" id="run-tests">
+          <span>Run my asserts against the generated code <span class="muted">(sandboxed)</span></span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn primary">Generate code</button>
+          <button type="button" id="clear-btn" class="btn ghost">Clear</button>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span class="muted">Try an example:</span>
+        <button type="button" class="chip" data-example="0">Largest number</button>
+        <button type="button" class="chip" data-example="1">Even or odd</button>
+        <button type="button" class="chip" data-example="2">Reverse words</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title"><span class="step">2</span> Model output</h2>
+
+      <div id="state-empty" class="placeholder">
+        <p>Your generated code will appear here.</p>
+        <p class="muted">Everything shown comes from the trained model running on this machine.</p>
+      </div>
+
+      <div id="state-loading" class="placeholder" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p>The model is writing your function…</p>
+        <p class="muted">On a CPU this can take up to a minute.</p>
+      </div>
+
+      <div id="state-error" class="alert" role="alert" hidden>
+        <strong id="error-title">Something went wrong</strong>
+        <p id="error-message"></p>
+        <button type="button" id="error-retry" class="btn ghost small">Edit input</button>
+      </div>
+
+      <div id="state-result" hidden>
+        <div class="code-head">
+          <span class="muted">Generated Python</span>
+          <button type="button" id="copy-btn" class="btn ghost small">Copy</button>
+        </div>
+        <pre class="code"><code id="code-output"></code></pre>
+        <p id="no-code-note" class="note" hidden>The model did not use a fenced code block, so its whole answer is shown as code.</p>
+        <p id="truncated-note" class="note warn" hidden>The answer hit the token limit and may be cut off.</p>
+
+        <div id="test-report" class="test-report" hidden>
+          <strong>Your tests</strong>
+          <span id="test-badge" class="badge"></span>
+          <p id="test-detail" class="muted"></p>
+        </div>
+
+        <ul class="chips" aria-label="Generation details">
+          <li id="meta-device"></li>
+          <li id="meta-tokens"></li>
+          <li id="meta-time"></li>
+        </ul>
+        <details>
+          <summary>Raw model output</summary>
+          <pre class="code raw"><code id="raw-output"></code></pre>
+        </details>
+        <button type="button" id="another-btn" class="btn primary">Try another input</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Model fine-tuned with GRPO on MBPP (GenAI Lab 04). Generated code can be wrong — review it before using it.</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

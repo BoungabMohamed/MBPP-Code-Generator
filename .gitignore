@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Model weights are large: download them with scripts/download_model.py (see README)
+models/*
+!models/.gitkeep
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Editors / OS / tooling
+.vscode/
+.idea/
+.DS_Store
+node_modules/
+*.log
+*.tmp
